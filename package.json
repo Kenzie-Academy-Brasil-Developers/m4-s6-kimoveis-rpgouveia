@@ -4,6 +4,9 @@
   "main": "index.ts",
   "author": "Felipe <felipe.silva@kenzie.com.br>",
   "license": "MIT",
+  "engines": {
+    "node": ">=24.11.0"
+  },
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "typeorm": "tsx ./node_modules/typeorm/cli.js",
