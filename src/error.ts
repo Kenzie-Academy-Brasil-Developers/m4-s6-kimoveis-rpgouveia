@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from "express";
-import { ZodError } from "zod";
+import { z, ZodError } from "zod";
 
 class AppError extends Error {
   statusCode: number;
@@ -23,7 +23,7 @@ const handleError = (
 
   if (error instanceof ZodError) {
     return response.status(400).json({
-      message: error.flatten().fieldErrors,
+      message: z.flattenError(error).fieldErrors,
     });
   }
 

@@ -1,5 +1,5 @@
 import "reflect-metadata";
-import "express-async-errors";
+import "./zod.config";
 import express, { Application } from "express";
 import { handleError } from "./error";
 import userRoutes from "./routes/users.routes";
