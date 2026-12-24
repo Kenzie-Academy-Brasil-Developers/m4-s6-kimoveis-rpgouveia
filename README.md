@@ -165,3 +165,73 @@ A rota não precisa de autenticação para ser acessada.
 
 -   Rota deve listar todos os agendamentos de um imóvel.
 -   A rota pode ser acessada apenas por administradores.
+
+## Como executar
+
+### Pré-requisitos
+
+-   **Node.js 24** (`>=24.11.0`). Com o [nvm](https://github.com/nvm-sh/nvm), basta rodar `nvm use` na raiz do projeto, que lê a versão do arquivo `.nvmrc`;
+-   **PostgreSQL**, para o ambiente de desenvolvimento. Os testes usam SQLite em memória e não precisam de banco.
+
+### Configuração
+
+Crie o arquivo `.env` a partir do exemplo e preencha as variáveis:
+
+```bash
+cp .env.example .env
+```
+
+| Variável       | Descrição                                       | Exemplo                                           |
+| -------------- | ----------------------------------------------- | ------------------------------------------------- |
+| `DATABASE_URL` | URL de conexão com o PostgreSQL                 | `postgres://user:password@localhost:5432/kimoveis` |
+| `SECRET_KEY`   | Chave usada para assinar os tokens JWT          | `minha_chave_secreta`                             |
+| `EXPIRES_IN`   | Tempo de expiração dos tokens (formato do `ms`) | `24h`                                             |
+
+### Instalação e banco de dados
+
+```bash
+# instala as dependências
+npm ci
+
+# aplica as migrations no banco configurado em DATABASE_URL
+npm run typeorm -- migration:run -d src/data-source.ts
+```
+
+Para gerar uma nova migration a partir de alterações nas entidades:
+
+```bash
+npm run typeorm -- migration:generate src/migrations/<nomeDaMigration> -d src/data-source.ts
+```
+
+### Servidor de desenvolvimento
+
+```bash
+npm run dev
+```
+
+A API fica disponível em `http://localhost:3000` e reinicia automaticamente a cada alteração.
+
+### Testes e checagem de tipos
+
+```bash
+# checagem de tipos + todos os testes
+npm test
+
+# apenas um arquivo de teste
+npm test users/createUser.route.spec.ts
+
+# apenas a checagem de tipos
+npm run typecheck
+```
+
+O `npm test` executa a checagem de tipos (`tsc --noEmit`) antes dos testes e falha se houver erros de tipo.
+
+### Observações para o desenvolvimento
+
+-   O código é executado com [tsx](https://tsx.is/) (desenvolvimento e CLI do TypeORM) e [SWC](https://swc.rs/) (testes), que apenas removem os tipos. Por isso a checagem de tipos é um passo separado.
+-   O `tsx` não emite metadados de decorators. **Toda coluna nova deve declarar o tipo explicitamente**, por exemplo `@Column({ type: "varchar", length: 45 })` em vez de `@Column()`.
+-   As propriedades de relação nas entidades usam o wrapper `Relation<T>` do TypeORM (por exemplo, `category: Relation<Category>`), o que evita erros de inicialização causados por imports circulares entre entidades.
+
+### Diagrama entidade-relacionamento
+
+![Diagrama entidade-relacionamento](docs/DER.jpg)
