@@ -1,10 +1,10 @@
 import { NextFunction, Request, Response } from "express";
-import { ZodTypeAny } from "zod";
+import { ZodType } from "zod";
 
 const checkRequestBodyData =
-  (schema: ZodTypeAny) =>
+  (schema: ZodType) =>
   (request: Request, _response: Response, next: NextFunction) => {
-    const validatedData = schema.parse(request.body);
+    const validatedData = schema.parse(request.body ?? {});
     request.body = validatedData;
     return next();
   };

@@ -10,7 +10,7 @@ const settings = (): DataSourceOptions => {
 
   if (nodeEnv === "test") {
     return {
-      type: "sqlite",
+      type: "better-sqlite3",
       database: ":memory:",
       synchronize: true,
       entities: [entitiesPath],

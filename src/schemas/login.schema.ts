@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 const loginSchemaRequest = z.object({
-  email: z.string().email(),
+  email: z.email(),
   password: z.string(),
 });
 

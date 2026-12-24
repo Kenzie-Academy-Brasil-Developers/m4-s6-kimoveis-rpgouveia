@@ -10,7 +10,7 @@ const checkIfRealEstateExists = async (
   response: Response,
   next: NextFunction
 ): Promise<Response | void> => {
-  const scheduleData: tScheduleRequest = request.body;
+  const scheduleData: Partial<tScheduleRequest> = request.body ?? {};
   const { realEstateId } = scheduleData;
   const { id } = request.params;
   const realEstateRepository: Repository<RealEstate> = AppDataSource.getRepository(RealEstate);
