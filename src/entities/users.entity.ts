@@ -8,6 +8,7 @@ import {
   OneToMany,
   BeforeInsert,
   BeforeUpdate,
+  Relation,
 } from "typeorm";
 import Schedule from "./schedules.entity";
 import * as bcrypt from "bcryptjs";
@@ -31,7 +32,7 @@ class User {
   @DeleteDateColumn({ type: "date", nullable: true })
   deletedAt: string | Date | null | undefined;
   @OneToMany(() => Schedule, (schedule) => schedule.user)
-  schedules: Schedule[];
+  schedules: Relation<Schedule[]>;
   @BeforeInsert()
   hashUserPassword() {
     this.password = bcrypt.hashSync(this.password, 10);
