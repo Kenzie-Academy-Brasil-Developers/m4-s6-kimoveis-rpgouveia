@@ -8,6 +8,7 @@ import {
   OneToOne,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
+  Relation,
 } from "typeorm";
 import Address from "./addresses.entity";
 import Category from "./categories.entity";
@@ -29,11 +30,11 @@ class RealEstate {
   updatedAt: string | Date;
   @OneToOne(() => Address, (address) => address.realState)
   @JoinColumn()
-  address: Address;
+  address: Relation<Address>;
   @ManyToOne(() => Category, (category) => category.realEstate)
-  category: Category;
+  category: Relation<Category>;
   @OneToMany(() => Schedule, (schedule) => schedule.realEstate)
-  schedules: Schedule[];
+  schedules: Relation<Schedule[]>;
 }
 
 export default RealEstate;

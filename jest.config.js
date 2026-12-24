@@ -3,8 +3,9 @@
  * https://jestjs.io/docs/configuration
  */
 
-export default {
+/** @type {import('jest').Config} */
+module.exports = {
   coverageProvider: 'v8',
-  preset: 'ts-jest',
+  transform: { '^.+\\.(t|j)sx?$': '@swc/jest' },
   testMatch: ['**/__tests__/integration/**/*.[jt]s?(x)'],
 };

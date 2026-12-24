@@ -1,4 +1,4 @@
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn, Relation } from "typeorm";
 import User from "./users.entity";
 import RealEstate from "./realEstate.entity";
 
@@ -11,9 +11,9 @@ class Schedule {
   @Column({ type: "time" })
   hour: string;
   @ManyToOne(() => User, (user) => user.schedules)
-  user: User;
+  user: Relation<User>;
   @ManyToOne(() => RealEstate, (realEstate) => realEstate.schedules)
-  realEstate: RealEstate;
+  realEstate: Relation<RealEstate>;
 }
 
 export default Schedule;

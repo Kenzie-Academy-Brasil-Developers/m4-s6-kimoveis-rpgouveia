@@ -1,4 +1,4 @@
-import { Column, Entity, OneToOne, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, OneToOne, PrimaryGeneratedColumn, Relation } from "typeorm";
 import RealEstate from "./realEstate.entity";
 
 @Entity("addresses")
@@ -16,7 +16,7 @@ class Address {
   @Column({ type: "varchar", length: 2 })
   state: string;
   @OneToOne(() => RealEstate, (realState) => realState.address)
-  realState: RealEstate;
+  realState: Relation<RealEstate>;
 }
 
 export default Address;
